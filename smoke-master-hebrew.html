@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סמוק מאסטר — מתכוני עישון בשר כשר</title>
+<meta name="description" content="מחשבון עישון בשר כשר למעשנת גז. מתכונים, טמפרטורות, זמנים, טיפים ומחשבון כמויות.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ══════ THEME VARIABLES ══════ */
+:root{
+  --bg:#0b0b0b;--bg2:#141414;--card:#181818;--card2:#1f1f1f;--border:#252525;
+  --text:#e0e0e0;--muted:#999;--subtle:#555;--fire:#e8530e;--ember:#ff8c42;
+  --gold:#d4a853;--green:#6b8f71;--r:16px;
+  --hero-bg:linear-gradient(170deg,#0a0400,#140a04 40%,#0b0b0b);
+  --glass:rgba(255,255,255,.03);--shadow:0 8px 32px rgba(0,0,0,.5);
+}
+.light{
+  --bg:#f5f1ec;--bg2:#ebe6df;--card:#fff;--card2:#f9f6f2;--border:#e0d8ce;
+  --text:#2c2420;--muted:#6b5e52;--subtle:#a89888;
+  --hero-bg:linear-gradient(170deg,#f9e8d6,#f5efe8 40%,#f5f1ec);
+  --glass:rgba(0,0,0,.02);--shadow:0 8px 32px rgba(0,0,0,.08);
+}
+.warm{
+  --bg:#1c1410;--bg2:#241a14;--card:#2a1e16;--card2:#33261c;--border:#3d2e22;
+  --text:#e8ddd0;--muted:#b09880;--subtle:#7a6450;
+  --hero-bg:linear-gradient(170deg,#1a0e06,#2a1a10 40%,#1c1410);
+  --glass:rgba(255,200,150,.02);--shadow:0 8px 32px rgba(0,0,0,.4);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl;transition:background .4s,color .4s;overflow-x:hidden}
+::selection{background:rgba(232,83,14,.25)}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:#444;border-radius:9px}
+.light ::-webkit-scrollbar-thumb{background:#ccc}
+.warm ::-webkit-scrollbar-thumb{background:#5a4030;border-radius:9px}
+
+/* ══════ HERO ══════ */
+.hero{
+  background:var(--hero-bg);text-align:center;padding:44px 20px 36px;
+  position:relative;overflow:hidden;transition:background .4s;
+}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,83,14,.15),transparent)}
+.flame{font-size:3.2rem;display:block;margin-bottom:4px;animation:pulse 2.5s ease-in-out infinite alternate;position:relative}
+@keyframes pulse{0%{filter:drop-shadow(0 0 8px rgba(232,83,14,.3));transform:scale(1)}100%{filter:drop-shadow(0 0 20px rgba(232,83,14,.5));transform:scale(1.05)}}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;background:linear-gradient(135deg,var(--ember),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative}
+.hero p{color:var(--muted);font-size:.92rem;margin-top:8px;position:relative;max-width:520px;margin-inline:auto;line-height:1.6}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;position:relative}
+.badge{padding:5px 14px;border-radius:99px;font-size:.74rem;font-weight:600;backdrop-filter:blur(6px)}
+.b-gas{background:rgba(232,83,14,.08);border:1px solid rgba(232,83,14,.2);color:var(--ember)}
+.b-kosher{background:rgba(107,143,113,.08);border:1px solid rgba(107,143,113,.2);color:var(--green)}
+
+/* ══════ THEME TOGGLE ══════ */
+.theme-toggle{
+  position:fixed;bottom:20px;left:20px;z-index:200;
+  width:52px;height:52px;border-radius:50%;border:1px solid var(--border);
+  background:var(--card);color:var(--text);font-size:1.3rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);transition:all .3s;
+}
+.theme-toggle:hover{transform:scale(1.1);border-color:var(--ember)}
+
+/* ══════ NAV / TOOLBAR ══════ */
+.toolbar{
+  position:sticky;top:0;z-index:100;
+  background:color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
+  padding:10px 16px;transition:background .4s;
+}
+.toolbar-inner{max-width:1200px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search{
+  flex:1;min-width:160px;display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 14px;
+  transition:border-color .2s;
+}
+.search:focus-within{border-color:var(--ember)}
+.search input{flex:1;border:none;background:none;color:var(--text);font-size:.86rem;font-family:'Heebo',sans-serif;outline:none}
+.search input::placeholder{color:var(--subtle)}
+.nav-btn{
+  padding:7px 13px;border:1px solid var(--border);border-radius:10px;
+  background:var(--card);color:var(--muted);font-size:.76rem;font-weight:600;
+  cursor:pointer;font-family:'Heebo',sans-serif;transition:all .2s;white-space:nowrap;
+}
+.nav-btn:hover,.nav-btn.on{border-color:var(--ember);color:var(--ember);background:rgba(232,83,14,.04)}
+.light .nav-btn:hover,.light .nav-btn.on{background:rgba(232,83,14,.06)}
+.warm .nav-btn:hover,.warm .nav-btn.on{background:rgba(232,83,14,.08)}
+
+/* ══════ CONTAINER ══════ */
+.container{max-width:1200px;margin:0 auto;padding:0 16px 80px}
+
+/* ══════ SECTION TABS (pages) ══════ */
+.page{display:none;animation:fadeUp .4s ease}
+.page.show{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══════ CATEGORY HERO CARDS ══════ */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding-top:24px}
+.cat-card{
+  border-radius:var(--r);overflow:hidden;cursor:pointer;
+  padding:24px;display:flex;align-items:center;gap:16px;
+  transition:all .3s;border:1px solid var(--border);
+  background:var(--card);position:relative;
+}
+.cat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--ember)}
+.cat-card .cc-icon{font-size:2.4rem;flex-shrink:0}
+.cat-card .cc-info{flex:1}
+.cat-card .cc-info h3{font-size:1.05rem;font-weight:800;color:var(--gold);margin-bottom:2px}
+.cat-card .cc-info span{font-size:.8rem;color:var(--muted)}
+.cat-card .cc-arrow{color:var(--subtle);font-size:.9rem;transition:color .2s}
+.cat-card:hover .cc-arrow{color:var(--ember)}
+
+/* ══════ TIPS SECTION ══════ */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;padding-top:20px}
+.tip-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:22px;transition:all .3s;position:relative;overflow:hidden;
+}
+.tip-card:hover{border-color:var(--ember);transform:translateY(-2px);box-shadow:var(--shadow)}
+.tip-card .tip-icon{font-size:2rem;margin-bottom:8px;display:block}
+.tip-card h4{font-size:.95rem;font-weight:700;color:var(--ember);margin-bottom:6px}
+.tip-card p{font-size:.82rem;color:var(--muted);line-height:1.6}
+
+/* ══════ CALCULATOR ══════ */
+.calc-wrap{max-width:700px;margin:20px auto 0;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;transition:all .3s}
+.calc-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;align-items:flex-end}
+.calc-group{flex:1;min-width:140px}
+.calc-group label{display:block;font-size:.75rem;color:var(--muted);font-weight:600;margin-bottom:4px}
+.calc-group select,.calc-group input{
+  width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;
+  background:var(--card2);color:var(--text);font-size:.9rem;font-family:'Heebo',sans-serif;
+  transition:border-color .2s;
+}
+.calc-group select:focus,.calc-group input:focus{outline:none;border-color:var(--ember)}
+.calc-btn{
+  padding:10px 28px;background:linear-gradient(135deg,var(--fire),var(--ember));
+  border:none;border-radius:10px;color:#fff;font-size:.9rem;font-weight:700;
+  cursor:pointer;font-family:'Heebo',sans-serif;transition:all .2s;min-width:120px;
+}
+.calc-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,83,14,.3)}
+.calc-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:18px}
+.cr{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.cr .cl{font-size:.62rem;color:var(--subtle);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.cr .cv{font-size:1.15rem;font-weight:800;color:var(--ember);margin-top:2px}
+.cr .cs{font-size:.7rem;color:var(--subtle);margin-top:1px}
+
+/* ══════ SMOKING ANIMATION ══════ */
+.smoke-animation{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  padding:30px 20px;flex-wrap:wrap;margin-top:20px;
+}
+.smoke-step{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px;text-align:center;width:150px;position:relative;
+  opacity:0;animation:stepIn .5s ease forwards;
+}
+.smoke-step:nth-child(1){animation-delay:.1s}
+.smoke-step:nth-child(2){animation-delay:.3s}
+.smoke-step:nth-child(3){animation-delay:.5s}
+.smoke-step:nth-child(4){animation-delay:.7s}
+.smoke-step:nth-child(5){animation-delay:.9s}
+@keyframes stepIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.smoke-step .ss-icon{font-size:2rem;margin-bottom:6px;display:block}
+.smoke-step .ss-num{position:absolute;top:-10px;right:-10px;width:24px;height:24px;background:var(--fire);color:#fff;border-radius:50%;font-size:.7rem;font-weight:700;line-height:24px;text-align:center}
+.smoke-step h5{font-size:.82rem;font-weight:700;color:var(--gold);margin-bottom:4px}
+.smoke-step p{font-size:.72rem;color:var(--muted);line-height:1.4}
+.arrow-sep{font-size:1.2rem;color:var(--subtle);opacity:0;animation:stepIn .5s ease forwards}
+.arrow-sep:nth-of-type(1){animation-delay:.2s}
+.arrow-sep:nth-of-type(2){animation-delay:.4s}
+.arrow-sep:nth-of-type(3){animation-delay:.6s}
+.arrow-sep:nth-of-type(4){animation-delay:.8s}
+
+/* ══════ MEAT GRID ══════ */
+.meat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:8px}
+.mc{
+  display:flex;align-items:center;gap:11px;padding:13px 15px;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  cursor:pointer;transition:all .2s;
+}
+.mc:hover{border-color:var(--ember);transform:translateY(-2px);box-shadow:var(--shadow)}
+.mc.on{border-color:var(--ember);background:color-mix(in srgb, var(--ember) 5%, var(--card))}
+.mc .mi{font-size:1.6rem}
+.mc .mn{flex:1}
+.mc .mn h3{font-size:.86rem;font-weight:700}
+.mc .mn span{font-size:.68rem;color:var(--subtle)}
+.mc .ma{color:var(--subtle);font-size:.85rem;transition:transform .3s}
+.mc.on .ma{transform:rotate(90deg);color:var(--ember)}
+
+.sec-hdr{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+.sec-hdr h2{font-size:1.05rem;font-weight:800;color:var(--gold);white-space:nowrap}
+.sec-hdr .ln{flex:1;height:1px;background:var(--border)}
+
+/* ══════ PANEL ══════ */
+.panel{margin:12px 0 24px;animation:fadeUp .35s ease}
+.ph{background:linear-gradient(135deg,#1a0e06,#2a1810);padding:20px 24px;border-radius:var(--r) var(--r) 0 0;display:flex;align-items:center;gap:14px}
+.light .ph{background:linear-gradient(135deg,#f0e0d0,#e8d8c8)}
+.warm .ph{background:linear-gradient(135deg,#2a1a10,#3d2b1f)}
+.ph .phi{font-size:2.4rem}
+.ph h2{font-size:1.35rem;font-weight:900;color:var(--gold)}
+.ph .phs{font-size:.78rem;color:var(--muted);margin-top:1px}
+.pb{background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--r) var(--r);padding:22px}
+
+.qi-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+.qi{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+.qi .ql{font-size:.6rem;color:var(--subtle);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.qi .qv{font-size:.95rem;font-weight:800;color:var(--ember);margin-top:1px}
+
+.gas-n{background:rgba(232,83,14,.04);border:1px solid rgba(232,83,14,.1);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.78rem;color:var(--ember);line-height:1.5}
+.light .gas-n{background:rgba(232,83,14,.06)}
+.warm .gas-n{background:rgba(232,83,14,.06)}
+
+.wt-bar{display:flex;align-items:center;gap:10px;background:var(--card2);padding:10px 14px;border-radius:10px;margin-bottom:14px;border:1px solid var(--border)}
+.wt-bar label{font-size:.82rem;color:var(--muted);font-weight:600}
+.wt-bar input{width:66px;padding:6px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.95rem;text-align:center;font-family:'Heebo',sans-serif}
+.wt-bar input:focus{outline:none;border-color:var(--ember)}
+.wt-bar .wu{font-size:.75rem;color:var(--subtle)}
+
+.stabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+.st{padding:6px 13px;border:1px solid var(--border);border-radius:99px;background:transparent;color:var(--muted);cursor:pointer;font-size:.76rem;font-weight:600;font-family:'Heebo',sans-serif;transition:all .2s}
+.st:hover{border-color:var(--ember);color:var(--ember)}
+.st.on{background:linear-gradient(135deg,var(--fire),var(--ember));color:#fff;border-color:transparent}
+
+.sec-t{font-size:.68rem;color:var(--gold);font-weight:700;margin:16px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.5px}
+.il{list-style:none}
+.il li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(128,128,128,.08);font-size:.82rem;color:var(--text)}
+.il li:last-child{border-bottom:none}
+.il .a{color:var(--ember);font-weight:700;direction:ltr}
+.sl{list-style:none;counter-reset:s}
+.sl li{counter-increment:s;padding:7px 0 7px 0;padding-right:32px;position:relative;font-size:.82rem;color:var(--muted);line-height:1.6;border-bottom:1px solid rgba(128,128,128,.05)}
+.sl li:last-child{border-bottom:none}
+.sl li::before{content:counter(s);position:absolute;right:0;top:8px;width:20px;height:20px;background:var(--fire);color:#fff;border-radius:50%;text-align:center;line-height:20px;font-size:.66rem;font-weight:700}
+.rest-box{background:rgba(232,83,14,.03);border:1px solid rgba(232,83,14,.08);border-radius:10px;padding:12px 16px;margin-top:14px}
+.rest-box h4{color:var(--ember);font-size:.8rem;font-weight:700;margin-bottom:3px}
+.rest-box p{font-size:.78rem;color:var(--muted);line-height:1.5}
+.tps{list-style:none}
+.tps li{padding:3px 0 3px 14px;position:relative;font-size:.78rem;color:var(--muted);line-height:1.5}
+.tps li::before{content:'💡';position:absolute;right:0;font-size:.68rem}
+
+.share{display:flex;gap:7px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);flex-wrap:wrap}
+.share button{padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card2);color:var(--muted);font-size:.72rem;font-weight:600;cursor:pointer;font-family:'Heebo',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:4px}
+.share button:hover{border-color:var(--ember);color:var(--ember)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card);border:1px solid var(--green);border-radius:10px;padding:10px 20px;font-size:.82rem;color:var(--green);font-weight:600;box-shadow:var(--shadow);z-index:999;transition:transform .3s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;padding:28px 20px;color:var(--subtle);font-size:.74rem;border-top:1px solid var(--border);margin-top:20px}
+
+@media(max-width:640px){
+  .cat-grid{grid-template-columns:1fr}
+  .cat-card{height:150px}
+  .meat-grid{grid-template-columns:1fr 1fr}
+  .smoke-step{width:120px;padding:14px}
+  .arrow-sep{display:none}
+}
+@media(max-width:400px){.meat-grid{grid-template-columns:1fr}}
+@media print{.hero,.toolbar,.theme-toggle,.share,.toast,.nav-btn,.search,footer,.stabs,.wt-bar,.gas-n{display:none!important}body{background:#fff!important;color:#222!important}.panel{margin:0}.ph{background:#f5f0eb!important}.pb,.qi,.calc-wrap,.tip-card{background:#fff!important;border-color:#ddd!important}.qi .qv,.il .a{color:#c44!important}}
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" onclick="cycleTheme()" title="החלף עיצוב: כהה / בהיר / חם">☀️</button>
+
+<div class="hero">
+  <span class="flame">🔥</span>
+  <h1>סמוק מאסטר</h1>
+  <p>בחר קטגוריה, קבל מתכונים מלאים עם כמויות מדויקות, טמפרטורות, מחשבון עישון וטיפים מקצועיים</p>
+  <div class="badges">
+    <span class="badge b-gas">🔵 מעשנת גז</span>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="search"><span>🔍</span><input id="srch" placeholder="חפש..." oninput="doSearch()"></div>
+    <button class="nav-btn on" data-p="home" onclick="goPage('home')">🏠 ראשי</button>
+    <button class="nav-btn" data-p="calc" onclick="goPage('calc')">🧮 מחשבון</button>
+    <button class="nav-btn" data-p="tips" onclick="goPage('tips')">💡 טיפים</button>
+    <button class="nav-btn" data-p="recipes" onclick="goPage('recipes')">📖 מתכונים</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════ HOME ═══════ -->
+<div class="page show" id="pg-home">
+  <div class="smoke-animation" id="smokeAnim"></div>
+  <div class="cat-grid" id="catGrid"></div>
+</div>
+
+<!-- ═══════ CALCULATOR ═══════ -->
+<div class="page" id="pg-calc">
+  <div style="padding-top:24px">
+    <h2 style="font-size:1.2rem;font-weight:800;color:var(--gold);text-align:center;margin-bottom:4px">🧮 מחשבון עישון</h2>
+    <p style="text-align:center;font-size:.84rem;color:var(--muted);margin-bottom:16px">בחר חלבון, הזן משקל — קבל טמפרטורות, זמנים וכמויות</p>
+  </div>
+  <div class="calc-wrap">
+    <div class="calc-row">
+      <div class="calc-group"><label>סוג חלבון</label><select id="calcType"></select></div>
+      <div class="calc-group"><label>משקל (ק"ג)</label><input type="number" id="calcWt" value="3" min="0.2" step="0.1"></div>
+      <div class="calc-group" style="flex:0"><label>&nbsp;</label><button class="calc-btn" onclick="doCalc()">חשב 🔥</button></div>
+    </div>
+    <div id="calcOut"></div>
+  </div>
+</div>
+
+<!-- ═══════ TIPS ═══════ -->
+<div class="page" id="pg-tips">
+  <div style="padding-top:24px">
+    <h2 style="font-size:1.2rem;font-weight:800;color:var(--gold);text-align:center;margin-bottom:4px">💡 טיפים לעישון מקצועי</h2>
+    <p style="text-align:center;font-size:.84rem;color:var(--muted);margin-bottom:8px">הנחיות למעשנת גז — מתחילים ומתקדמים</p>
+  </div>
+  <div class="tips-grid" id="tipsGrid"></div>
+</div>
+
+<!-- ═══════ RECIPES ═══════ -->
+<div class="page" id="pg-recipes">
+  <div style="padding-top:20px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;justify-content:center" id="catFilters"></div>
+  </div>
+  <div id="recipesApp"></div>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+<footer>🔥 סמוק מאסטר v3.0 · מעשנת גז · כשר · תמיד בדוק עם תרמומטר</footer>
+
+<script>
+// ══════════════════════════════════════════
+// CATEGORIES
+// ══════════════════════════════════════════
+const CATS=[
+  {id:'beef',name:'בקר',icon:'🥩',desc:'בריסקט, צלעות, אנטריקוט, צ׳אק'},
+  {id:'chicken',name:'עוף',icon:'🍗',desc:'עוף שלם, ירכיים, כנפיים'},
+  {id:'turkey',name:'הודו',icon:'🦃',desc:'חזה הודו, הודו שלם'},
+  {id:'fish',name:'דגים',icon:'🐟',desc:'סלמון, פורל, לברק'},
+  {id:'lamb',name:'כבש',icon:'🐑',desc:'כתף, שוק, צלעות'},
+  {id:'sides',name:'תוספות',icon:'🌽',desc:'תירס, תפו"א, שעועית, ירקות'},
+  {id:'apps',name:'מנות פתיחה',icon:'🧀',desc:'חצילים, פפריקה'},
+];
+
+// ══════════════════════════════════════════
+// TIPS
+// ══════════════════════════════════════════
+const TIPS=[
+  {icon:'🔥',title:'חימום מקדים',text:'תמיד חמם מעשנת גז 30-45 דקות לפני הכנסת הבשר. המתן לעשן כחול-שקוף. עשן לבן עבה = בעיה.'},
+  {icon:'🪵',title:'ניהול נסורת',text:'החלף נסורת כל 45 דקות. השרה נסורת 30 דק׳ במים לפני — עשן ארוך יותר. אל תמלא את המגש מלא.'},
+  {icon:'🌡️',title:'תרמומטר = חובה',text:'אל תנחש! השתמש בתרמומטר בשר דיגיטלי. בדוק בחלק העבה ביותר, לא ליד עצם.'},
+  {icon:'🚪',title:'אל תפתח את המכסה',text:'כל פתיחה = 15-20 דקות נוספות. אם אתה מציץ — אתה לא מעשן. השתמש בתרמומטר אלחוטי.'},
+  {icon:'💧',title:'מגש מים',text:'מגש מים במעשנה שומר על לחות, מייצב טמפרטורה ומונע יובש. חובה לבשרים ארוכים (בריסקט, כתף).'},
+  {icon:'🧂',title:'מלח כשר גס',text:'מלח כשר גס (לא מלח שולחני!) נדבק טוב יותר ומתמוסס אחיד. זה המלח היחיד לעישון.'},
+  {icon:'⏱️',title:'סבלנות',text:'עישון = לאט ונמוך. אל תעלה טמפרטורה כדי "לזרז". ה"סטול" ב-65-75°C הוא נורמלי — תתאזר.'},
+  {icon:'🧊',title:'מנוחה קריטית',text:'מנוחה אחרי הוצאה = חובה. הנוזלים מתחלקים מחדש. בריסקט = שעה בצידנית. סטייק = 10 דק׳ על קרש.'},
+  {icon:'📏',title:'חתוך נגד הסיבים',text:'תמיד חתוך נגד כיוון סיבי הבשר. זה ההבדל בין בשר שנמס בפה לבשר גומי.'},
+  {icon:'🌬️',title:'מזג אוויר',text:'ברוח/קור — המעשנה צורכת יותר גז ונסורת. הוסף 10-15% לזמן. שמור על מעשנה מרוחקת מרוח.'},
+  {icon:'🧹',title:'ניקיון',text:'נקה מגש שומן אחרי כל שימוש (סכנת שריפה!). רשת — נקה חמה. ניקוי יסודי כל 5 שימושים.'},
+  {icon:'✂️',title:'חיתוך שומן',text:'השאר ½ ס"מ שומן. יותר מדי = לא מתרנדר. פחות מדי = יובש. שומן למעלה במעשנה.'},
+];
+
+// ══════════════════════════════════════════
+// MEAT DATABASE
+// ══════════════════════════════════════════
+const M=[
+{id:'brisket',name:'בריסקט',icon:'🥩',cat:'beef',sC:107,iC:95,tKg:'2.5-3.5 שעות/ק"ג',marT:'12-24 שעות',rest:'60-120 דק׳ בצידנית',wood:'אלון/היקורי',prep:'30 דק׳ חימום',gas:'LOW-MED. אלון. מגש מים. נסורת כל 45 דק׳.',
+R:[
+{s:'טקסס — מלח ופלפל',d:'50/50. טהור.',rub:[{n:'פלפל שחור גס',p:3,u:'כפות'},{n:'מלח גס כשר',p:2,u:'כפות'}],mar:null,steps:['חתוך שומן ½ ס"מ. ראב. למקרר 12-24 שעות.','חמם גז 107°C + נסורת + מים.','הכנס שומן למעלה. 3 שעות ללא פתיחה.','רסס חומץ תפוחים כל שעה. החלף נסורת.','עטוף ב-75°C בנייר בוטצ׳ר.','מוכן ב-95°C (probe-tender).','מנוחה 1-2 שעות בצידנית.'],tips:['מגש מים = לחות קריטית']},
+{s:'קנזס סיטי — מתוק',d:'סוכר חום + BBQ.',rub:[{n:'סוכר חום',p:1.5,u:'כפות'},{n:'פפריקה מעושנת',p:1.5,u:'כפות'},{n:'מלח',p:1.5,u:'כפות'},{n:'אבקת שום',p:1,u:'כפית'},{n:'אבקת בצל',p:.5,u:'כפית'}],mar:[{n:'רוטב BBQ (גלייז)',p:3,u:'כפות'}],steps:['חרדל כבינדר + ראב. 12-24 שעות.','עשן 107°C. רסס כל שעה.','עטוף 75°C. גלייז BBQ ב-93°C.','מוכן 95°C.'],tips:['חרדל מדביק הראב']},
+{s:'קרולינה — חומץ',d:'חמוץ וחד.',rub:[{n:'מלח',p:2,u:'כפות'},{n:'פלפל שחור',p:1.5,u:'כפות'},{n:'פפריקה',p:1,u:'כפית'}],mar:[{n:'חומץ תפוחים',p:3,u:'כפות'},{n:'חרדל צהוב',p:1,u:'כפית'},{n:'סוכר חום',p:.5,u:'כפית'}],steps:['ראב. רוטב חומץ. 12-24 שעות.','עשן 107°C. רסס רוטב חומץ כל שעה.','עטוף 75°C. מוכן 95°C. פרוט + רוטב.'],tips:['רוטב חומץ = נשמת קרולינה']},
+{s:'קפה וקקאו',d:'קרום שחור.',rub:[{n:'פלפל שחור',p:2,u:'כפות'},{n:'קפה טחון',p:1.5,u:'כפות'},{n:'מלח',p:1.5,u:'כפות'},{n:'פפריקה מעושנת',p:1,u:'כפית'},{n:'אבקת קקאו',p:.5,u:'כפית'}],mar:null,steps:['חרדל + ראב. 24 שעות.','עשן 107°C. רסס קפה+חומץ.','עטוף 75°C. מוכן 95°C.'],tips:['קקאו+קפה = קרום מדהים']},
+{s:'מזרח תיכוני — בהרט',d:'פיתות + טחינה.',rub:[{n:'מלח',p:2,u:'כפות'},{n:'בהרט',p:1.5,u:'כפיות'},{n:'זעתר',p:1,u:'כפית'},{n:'כמון',p:1,u:'כפית'},{n:'אבקת שום',p:1,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום כתוש',p:3,u:'שיניים'}],steps:['מרינדה+ראב. 12-24 שעות.','עשן 107°C. רסס מיץ רימונים.','עטוף 75°C. מוכן 95°C. פיתות+טחינה.'],tips:['רימונים = חמיצות']},
+{s:'רומני — שום',d:'שום כבד, פפריקה חריפה.',rub:[{n:'מלח',p:2,u:'כפות'},{n:'פלפל שחור',p:1.5,u:'כפות'},{n:'פפריקה חריפה',p:1.5,u:'כפיות'},{n:'אבקת שום',p:1.5,u:'כפיות'},{n:'כמון',p:1,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום כתוש',p:5,u:'שיניים'}],steps:['חתכים+שום. מרינדה+ראב. 24 שעות.','עשן 107°C. עטוף 75°C. מוכן 95°C.'],tips:['5 שיניים/ק"ג = רומני']},
+]},
+{id:'ribs',name:'צלעות בקר',icon:'🦴',cat:'beef',sC:121,iC:95,tKg:'2-2.5 שעות/ק"ג',marT:'4-12 שעות',rest:'30 דק׳ ברדיד',wood:'אלון/דובדבן',prep:'הסרת ממברנה + ראב',gas:'MEDIUM. אלון. מגש מים.',
+R:[
+{s:'טקסס',d:'מלח ופלפל.',rub:[{n:'פלפל שחור גס',p:3,u:'כפות'},{n:'מלח',p:2,u:'כפות'}],mar:null,steps:['הסר ממברנה. ראב. 4-12 שעות.','עשן 121°C. ציר כל 90 דק׳.','מוכן 95°C. מנוחה 30 דק׳.'],tips:['לא צריך עטיפה']},
+{s:'קפה',d:'קרום כהה.',rub:[{n:'קפה',p:2,u:'כפות'},{n:'פלפל שחור',p:2,u:'כפות'},{n:'מלח',p:1.5,u:'כפות'},{n:'פפריקה מעושנת',p:1,u:'כפית'}],mar:null,steps:['ראב. עשן 121°C. מוכן 95°C.'],tips:['קפה = קרום שחור']},
+{s:'קוריאני',d:'סויה + דבש.',rub:[{n:'מלח',p:1,u:'כפית'}],mar:[{n:'סויה',p:3,u:'כפות'},{n:'דבש',p:2,u:'כפות'},{n:'שמן שומשום',p:1,u:'כפית'},{n:'סרירצ׳ה',p:1,u:'כפית'},{n:'שום',p:3,u:'שיניים'}],steps:['מרינדה 8-12 שעות. עשן 121°C.','מרח מרינדה בשעה 4. מוכן 95°C.','שומשום + בצל ירוק.'],tips:['אורז בצד']},
+{s:'BBQ קנזס',d:'גלייז מתוק.',rub:[{n:'סוכר חום',p:2,u:'כפות'},{n:'פפריקה מעושנת',p:1,u:'כפית'},{n:'מלח',p:1.5,u:'כפות'},{n:'אבקת שום',p:1,u:'כפית'}],mar:[{n:'רוטב BBQ',p:3,u:'כפות'}],steps:['ראב. עשן 121°C.','גלייז BBQ ב-90°C. מוכן 95°C.'],tips:['BBQ ב-15 דק׳ אחרונות']},
+{s:'בהרט',d:'מזרח תיכוני.',rub:[{n:'מלח',p:2,u:'כפות'},{n:'בהרט',p:1.5,u:'כפיות'},{n:'כמון',p:1,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'מיץ רימונים',p:1,u:'כפית'}],steps:['מרינדה+ראב. עשן 121°C. מוכן 95°C.'],tips:['פיתות בצד']},
+]},
+{id:'baby',name:'בייבי בק ריבס',icon:'🍖',cat:'beef',sC:121,iC:91,tKg:'סה"כ 4-5 שעות',marT:'2-12 שעות',rest:'15 דק׳',wood:'דובדבן/תפוח',prep:'הסרת ממברנה',gas:'MEDIUM. דובדבן. מגש מים.',
+R:[
+{s:'2-2-1',d:'2 עשן + 2 עטוף + 1 גלייז.',rub:[{n:'סוכר חום',p:2,u:'כפות'},{n:'פפריקה מעושנת',p:1,u:'כפית'},{n:'מלח',p:1.5,u:'כפיות'},{n:'אבקת שום',p:1,u:'כפית'}],mar:[{n:'דבש (עטיפה)',p:1,u:'כפית'},{n:'מרגרינה פרווה (עטיפה)',p:1,u:'כפית'},{n:'רוטב BBQ (גלייז)',p:3,u:'כפות'}],steps:['הסר ממברנה. ראב. 2-12 שעות.','שלב 1: עשן 2 שעות 121°C.','שלב 2: עטוף+דבש+מרגרינה 2 שעות.','שלב 3: גלייז BBQ 1 שעה.','מוכן 91°C. מנוחה 15 דק׳.'],tips:['מבחן כיפוף: נסדק לא נופל']},
+{s:'ממפיס דריי',d:'ראב יבש בלבד.',rub:[{n:'פפריקה',p:2,u:'כפות'},{n:'סוכר חום',p:1.5,u:'כפות'},{n:'מלח',p:1,u:'כפית'},{n:'אבקת שום',p:1,u:'כפית'},{n:'חרדל יבש',p:.5,u:'כפית'},{n:'כמון',p:.5,u:'כפית'},{n:'קאיין',p:.3,u:'כפית'}],mar:null,steps:['ראב כבד. לילה. עשן 121°C 5 שעות (ללא עטיפה).','רסס חומץ כל שעה. מוכן 91°C.'],tips:['הראב הוא הכוכב']},
+{s:'דבש-סרירצ׳ה',d:'דביק מתוק-חריף.',rub:[{n:'מלח',p:1,u:'כפית'},{n:'פפריקה מעושנת',p:1,u:'כפית'}],mar:[{n:'דבש',p:2,u:'כפות'},{n:'סרירצ׳ה',p:1.5,u:'כפות'},{n:'סויה',p:1,u:'כפית'}],steps:['ראב. 2-2-1. גלייז דבש-סרירצ׳ה בשלב 3.','מוכן 91°C.'],tips:['גלייז דביק!']},
+{s:'BBQ קלאסי',d:'רוטב BBQ שכבות.',rub:[{n:'סוכר חום',p:2,u:'כפות'},{n:'פפריקה',p:1.5,u:'כפות'},{n:'מלח',p:1,u:'כפית'},{n:'אבקת שום',p:1,u:'כפית'}],mar:[{n:'רוטב BBQ',p:4,u:'כפות'}],steps:['ראב. 2-2-1. BBQ שכבות בשלב 3.','מוכן 91°C.'],tips:['שכבות BBQ = מבריק']},
+{s:'מייפל-חרדל',d:'מתוק עמוק.',rub:[{n:'מלח',p:1,u:'כפית'},{n:'פפריקה מעושנת',p:1,u:'כפית'}],mar:[{n:'מייפל',p:2,u:'כפות'},{n:'חרדל דיז׳ון',p:.5,u:'כפית'},{n:'סויה',p:.5,u:'כפית'}],steps:['ראב. 2-2-1. גלייז מייפל-חרדל בשלב 3.'],tips:['מייפל = זהב']},
+]},
+{id:'entrecote',name:'אנטריקוט',icon:'🥩',cat:'beef',sC:107,iC:55,tKg:'1-1.5 שעות + צריבה',marT:'2-4 שעות',rest:'10 דק׳ על קרש',wood:'אלון',prep:'ייבוש 2-4 שעות + חדר 30 דק׳',gas:'LOW. אלון. ללא מים.',
+R:[
+{s:'Reverse Sear',d:'עשן + צריבה.',rub:[{n:'מלח גס',p:2,u:'כפיות'},{n:'פלפל שחור',p:2,u:'כפיות'}],mar:null,steps:['תבל. יבש 2-4 שעות. 30 דק׳ חדר.','עשן 107°C עד 48°C.','צרוב 2 דק׳/צד (260°C). מנוחה 10 דק׳.'],tips:['ייבוש = צריבה מושלמת']},
+{s:'צ׳ימיצ׳ורי',d:'ארגנטינאי.',rub:[{n:'מלח',p:2,u:'כפיות'}],mar:[{n:'פטרוזיליה',p:3,u:'כפות'},{n:'שמן זית',p:3,u:'כפות'},{n:'חומץ יין',p:1,u:'כפית'},{n:'שום',p:3,u:'שיניים'}],steps:['הכן צ׳ימיצ׳ורי. עשן עד 48°C. צרוב. שפוך צ׳ימיצ׳ורי.'],tips:['טרי בלבד']},
+{s:'שום ורוזמרין',d:'ארומטי.',rub:[{n:'מלח',p:2,u:'כפיות'},{n:'פלפל שחור',p:1.5,u:'כפיות'},{n:'רוזמרין',p:.5,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום',p:3,u:'שיניים'}],steps:['מרינדה+ראב. עשן עד 48°C. צרוב עם רוזמרין.'],tips:['רוזמרין על המחבת']},
+{s:'מייפל עשני',d:'מתוק-עשני.',rub:[{n:'מלח',p:2,u:'כפיות'},{n:'פפריקה מעושנת',p:1.5,u:'כפיות'}],mar:[{n:'מייפל',p:1,u:'כפית'},{n:'סויה',p:.5,u:'כפית'}],steps:['ראב. עשן עד 48°C. גלייז מייפל. צרוב.'],tips:['גלייז נשרף יפה']},
+{s:'קאג׳ון',d:'חריף.',rub:[{n:'מלח',p:1.5,u:'כפיות'},{n:'פפריקה',p:1.5,u:'כפיות'},{n:'קאיין',p:.5,u:'כפית'},{n:'אבקת שום',p:1,u:'כפית'}],steps:['ראב. עשן עד 48°C. צרוב.'],mar:null,tips:['התאם חריפות']},
+]},
+{id:'chuck',name:'צ׳אק רוסט',icon:'🥩',cat:'beef',sC:121,iC:96,tKg:'2-3 שעות/ק"ג',marT:'4-24 שעות',rest:'30 דק׳ ברדיד',wood:'היקורי/אלון',prep:'30 דק׳',gas:'MEDIUM. היקורי. מגש מים.',
+R:[
+{s:'בריסקט של העני',d:'מהיר וזול.',rub:[{n:'פלפל שחור',p:2,u:'כפות'},{n:'מלח',p:1.5,u:'כפות'},{n:'אבקת שום',p:1,u:'כפית'}],mar:null,steps:['ראב. 4-24 שעות. עשן 121°C.','עטוף 75°C. מוכן 96°C. פרוט.'],tips:['מצוין לסנדוויצ׳ים']},
+{s:'BBQ מתוק',d:'סוכר חום + גלייז.',rub:[{n:'סוכר חום',p:1.5,u:'כפות'},{n:'פפריקה מעושנת',p:1,u:'כפית'},{n:'מלח',p:1.5,u:'כפות'}],mar:[{n:'רוטב BBQ',p:3,u:'כפות'}],steps:['ראב. עשן 121°C. עטוף 75°C. גלייז BBQ 90°C. מוכן 96°C.'],tips:['פרוט + BBQ = סנדוויץ׳']},
+{s:'קוריאני',d:'סויה + דבש.',rub:[{n:'מלח',p:1,u:'כפית'}],mar:[{n:'סויה',p:3,u:'כפות'},{n:'דבש',p:2,u:'כפות'},{n:'סרירצ׳ה',p:1,u:'כפית'},{n:'שום',p:3,u:'שיניים'}],steps:['מרינדה 8-24 שעות. עשן 121°C. עטוף 75°C. מוכן 96°C.'],tips:['אורז בצד']},
+{s:'מזרח תיכוני',d:'בהרט + פיתות.',rub:[{n:'מלח',p:2,u:'כפות'},{n:'בהרט',p:1.5,u:'כפיות'},{n:'כמון',p:1,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום',p:3,u:'שיניים'}],steps:['מרינדה+ראב. עשן 121°C. עטוף 75°C. מוכן 96°C.'],tips:['פיתות + טחינה']},
+{s:'שום ופפריקה',d:'נועז.',rub:[{n:'מלח',p:2,u:'כפות'},{n:'פפריקה חריפה',p:1,u:'כפית'},{n:'אבקת שום',p:1.5,u:'כפיות'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום',p:4,u:'שיניים'}],steps:['חתכים+שום. מרינדה+ראב. עשן 121°C. עטוף 75°C. מוכן 96°C.'],tips:['שום מבפנים']},
+]},
+
+// POULTRY
+{id:'chicken',name:'עוף שלם',icon:'🍗',cat:'chicken',sC:135,iC:74,tKg:'1.5-2 שעות/ק"ג',marT:'4-12 שעות',rest:'15 דק׳',wood:'דובדבן/תפוח',prep:'Spatchcock + תמליח',gas:'MED-HIGH. דובדבן. מגש מים.',
+R:[
+{s:'קלאסי',d:'עור פריך.',rub:[{n:'פפריקה',p:2,u:'כפיות'},{n:'מלח',p:2,u:'כפיות'},{n:'אבקת שום',p:1.5,u:'כפיות'},{n:'אבקת בצל',p:1,u:'כפית'}],mar:[{n:'מים (תמליח)',p:2,u:'כוסות'},{n:'מלח (תמליח)',p:2,u:'כפות'}],steps:['Spatchcock. תמליח 4-12 שעות. יבש.','מרגרינה פרווה מתחת לעור. ראב.','עשן 135°C. מוכן 74°C בירך.'],tips:['Spatchcock = בישול אחיד']},
+{s:'BBQ מתוק',d:'סוכר חום + גלייז.',rub:[{n:'סוכר חום',p:2,u:'כפיות'},{n:'פפריקה מעושנת',p:2,u:'כפיות'},{n:'מלח',p:1.5,u:'כפיות'}],mar:[{n:'רוטב BBQ',p:3,u:'כפות'}],steps:['ראב. עשן 135°C. BBQ ב-20 דק׳ אחרונות. מוכן 74°C.'],tips:['BBQ בסוף']},
+{s:'שווארמה',d:'בהרט + פיתה.',rub:[{n:'מלח',p:2,u:'כפיות'},{n:'כמון',p:1.5,u:'כפיות'},{n:'בהרט',p:1,u:'כפית'},{n:'כורכום',p:1,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום',p:3,u:'שיניים'}],steps:['מרינדה+ראב 8-12 שעות. עשן 135°C. מוכן 74°C.'],tips:['בהרט = סוד']},
+{s:'ליים + כוסברה',d:'מקסיקני.',rub:[{n:'מלח',p:2,u:'כפיות'},{n:'כמון',p:1,u:'כפית'},{n:'גרידת ליים',p:1,u:'כפית'}],mar:[{n:'מיץ ליים',p:2,u:'כפות'},{n:'כוסברה',p:2,u:'כפות'}],steps:['מרינדה 4-8 שעות. עשן 135°C. מוכן 74°C. ליים טרי.'],tips:['ליים = רעננות']},
+{s:'דבש-חרדל',d:'מתוק-חמוץ.',rub:[{n:'מלח',p:2,u:'כפיות'},{n:'פפריקה',p:1,u:'כפית'}],mar:[{n:'דבש',p:2,u:'כפות'},{n:'חרדל',p:1.5,u:'כפות'}],steps:['מרינדה 4-12 שעות. עשן 135°C. גלייז 60°C. מוכן 74°C.'],tips:['גלייז זהוב']},
+]},
+{id:'wings',name:'כנפיים',icon:'🔥',cat:'chicken',sC:135,iC:79,tKg:'סה"כ 1.5-2 שעות',marT:'1-4 שעות',rest:'5 דק׳',wood:'דובדבן',prep:'15 דק׳',gas:'MED-HIGH. דובדבן. ללא מים.',
+R:[
+{s:'באפלו',d:'חריף אמריקאי.',rub:[{n:'מלח',p:2,u:'כפיות'},{n:'אבקת אפייה',p:2,u:'כפיות'}],mar:[{n:'רוטב חריף',p:4,u:'כפות'},{n:'מרגרינה פרווה',p:2,u:'כפות'}],steps:['תבל+אבקת אפייה. עשן 1.5 שעות.','צריבה 260°C 2 דק׳/צד. ערבב: מרגרינה+חריף.'],tips:['1:2 מרגרינה:חריף']},
+{s:'דבש-סרירצ׳ה',d:'דביק.',rub:[{n:'מלח',p:2,u:'כפיות'},{n:'פפריקה מעושנת',p:1,u:'כפית'},{n:'אבקת אפייה',p:2,u:'כפיות'}],mar:[{n:'דבש',p:2,u:'כפות'},{n:'סרירצ׳ה',p:2,u:'כפות'},{n:'סויה',p:1,u:'כפית'}],steps:['תבל. עשן 1.5 שעות. צריבה. ערבב ברוטב.'],tips:['דביק!']},
+{s:'BBQ',d:'גלייז.',rub:[{n:'סוכר חום',p:1,u:'כפית'},{n:'פפריקה',p:1,u:'כפית'},{n:'מלח',p:1,u:'כפית'},{n:'אבקת אפייה',p:2,u:'כפיות'}],mar:[{n:'רוטב BBQ',p:3,u:'כפות'}],steps:['תבל. עשן 1.5 שעות. צריבה+BBQ.'],tips:['שכבות']},
+{s:'טריאקי',d:'יפני.',rub:[{n:'מלח',p:1,u:'כפית'},{n:'אבקת אפייה',p:2,u:'כפיות'}],mar:[{n:'סויה',p:3,u:'כפות'},{n:'דבש',p:2,u:'כפות'},{n:'שום',p:2,u:'שיניים'},{n:'ג׳ינג׳ר',p:.5,u:'כפית'}],steps:['מרינדה 2-4 שעות. עשן 1.5 שעות. צריבה. שומשום.'],tips:['שומשום קלוי']},
+{s:'ליים',d:'רענן.',rub:[{n:'מלח',p:2,u:'כפיות'},{n:'פפריקה מעושנת',p:1.5,u:'כפיות'},{n:'גרידת ליים',p:1,u:'כפית'},{n:'אבקת אפייה',p:2,u:'כפיות'}],mar:[{n:'מיץ ליים',p:2,u:'כפות'}],steps:['מרינדה+ראב. עשן 1.5 שעות. צריבה. ליים טרי.'],tips:['ליים!']},
+]},
+{id:'thighs',name:'ירכיים עוף',icon:'🍗',cat:'chicken',sC:135,iC:79,tKg:'סה"כ 1.5-2 שעות',marT:'2-8 שעות',rest:'10 דק׳',wood:'דובדבן/פקאן',prep:'15 דק׳',gas:'MED-HIGH. דובדבן.',
+R:[
+{s:'פפריקה מעושנת',d:'פשוט ופריך.',rub:[{n:'פפריקה מעושנת',p:2,u:'כפיות'},{n:'מלח',p:1.5,u:'כפיות'},{n:'אבקת שום',p:1.5,u:'כפיות'},{n:'סוכר חום',p:1,u:'כפית'}],mar:null,steps:['ראב. עשן 135°C. מוכן 79°C.'],tips:['סלחניות']},
+{s:'שווארמה',d:'פיתה + טחינה.',rub:[{n:'מלח',p:1.5,u:'כפיות'},{n:'כמון',p:1.5,u:'כפיות'},{n:'בהרט',p:1,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום',p:3,u:'שיניים'}],steps:['מרינדה+ראב 4-8 שעות. עשן 135°C. מוכן 79°C.'],tips:['בהרט!']},
+{s:'דבש-סרירצ׳ה',d:'דביק.',rub:[{n:'מלח',p:1.5,u:'כפיות'}],mar:[{n:'דבש',p:2,u:'כפות'},{n:'סרירצ׳ה',p:1.5,u:'כפות'}],steps:['ראב. עשן 135°C. גלייז ב-15 דק׳ אחרונות. מוכן 79°C.'],tips:['דביק']},
+{s:'טריאקי',d:'יפני.',rub:[{n:'מלח',p:1,u:'כפית'}],mar:[{n:'סויה',p:3,u:'כפות'},{n:'דבש',p:2,u:'כפות'},{n:'שום',p:2,u:'שיניים'}],steps:['מרינדה 4-8 שעות. עשן 135°C. מוכן 79°C. שומשום.'],tips:['שומשום']},
+{s:'BBQ עשני',d:'פפריקה + BBQ.',rub:[{n:'פפריקה מעושנת',p:2,u:'כפיות'},{n:'מלח',p:1.5,u:'כפיות'},{n:'סוכר חום',p:1,u:'כפית'}],mar:[{n:'רוטב BBQ',p:3,u:'כפות'}],steps:['ראב. עשן 135°C. גלייז BBQ. מוכן 79°C.'],tips:['BBQ בסוף']},
+]},
+
+// TURKEY
+{id:'turkey',name:'חזה הודו',icon:'🦃',cat:'turkey',sC:135,iC:74,tKg:'1.5-2 שעות/ק"ג',marT:'12-24 שעות (תמליח)',rest:'20 דק׳ ברדיד',wood:'פקאן/דובדבן',prep:'תמליח + 4 שעות ייבוש',gas:'MED-HIGH. פקאן. מגש מים.',
+R:[
+{s:'קלאסי',d:'תמליח + עשבי תיבול.',rub:[{n:'מלח',p:2,u:'כפיות'},{n:'אבקת שום',p:1,u:'כפית'},{n:'מרוה',p:.5,u:'כפית'},{n:'טימין',p:.5,u:'כפית'}],mar:[{n:'מים (תמליח)',p:2,u:'כוסות'},{n:'מלח (תמליח)',p:3,u:'כפות'}],steps:['תמליח 12-24 שעות. יבש 4 שעות.','מרגרינה מתחת לעור + ראב.','עשן 135°C. הוצא 72°C (→74°C). מנוחה 20 דק׳.'],tips:['תמליח חיוני!']},
+{s:'מייפל-סויה',d:'גלייז.',rub:[{n:'מלח',p:1.5,u:'כפיות'},{n:'אבקת שום',p:1,u:'כפית'}],mar:[{n:'מייפל',p:2,u:'כפות'},{n:'סויה',p:1,u:'כפית'},{n:'חרדל',p:1,u:'כפית'}],steps:['תמליח. ראב. עשן 135°C. גלייז 65°C. הוצא 72°C.'],tips:['מייפל מקרמל']},
+{s:'קאג׳ון',d:'חריף.',rub:[{n:'מלח',p:1.5,u:'כפיות'},{n:'קאג׳ון',p:2,u:'כפיות'},{n:'אבקת שום',p:1,u:'כפית'}],mar:null,steps:['מרגרינה+קאג׳ון מתחת לעור. ראב. עשן 135°C. הוצא 72°C.'],tips:['התאם חריפות']},
+{s:'דבש-חרדל',d:'מתוק.',rub:[{n:'מלח',p:1.5,u:'כפיות'}],mar:[{n:'דבש',p:2,u:'כפות'},{n:'חרדל',p:1.5,u:'כפות'}],steps:['תמליח. ראב. עשן 135°C. גלייז 65°C. הוצא 72°C.'],tips:['זהוב']},
+{s:'BBQ עשני',d:'פפריקה + BBQ.',rub:[{n:'פפריקה מעושנת',p:2,u:'כפיות'},{n:'מלח',p:1.5,u:'כפיות'},{n:'סוכר חום',p:1,u:'כפית'}],mar:[{n:'רוטב BBQ',p:3,u:'כפות'}],steps:['ראב. עשן 135°C. גלייז BBQ 65°C. הוצא 72°C.'],tips:['עומק']},
+]},
+
+// FISH
+{id:'salmon',name:'סלמון',icon:'🐟',cat:'fish',sC:93,iC:63,tKg:'סה"כ 1.5-2 שעות',marT:'4-8 שעות (תמליח)',rest:'5 דק׳',wood:'אלדר/תפוח',prep:'תמליח + pellicle 1-2 שעות',gas:'LOW. אלדר. ללא מים.',
+R:[
+{s:'קלאסי',d:'תמליח + pellicle.',rub:[{n:'סוכר חום',p:4,u:'כפות'},{n:'מלח',p:2,u:'כפיות'},{n:'שמיר',p:1,u:'כפית'},{n:'גרידת לימון',p:1,u:'כפית'}],mar:[{n:'מים',p:3,u:'כוסות'},{n:'מלח גס',p:4,u:'כפות'},{n:'סוכר חום',p:3,u:'כפות'}],steps:['תמליח 4-8 שעות. שטוף, יבש.','Pellicle 1-2 שעות. ראב קל.','עשן 93°C עור למטה. מוכן 63°C.'],tips:['Pellicle = סופג עשן']},
+{s:'אסייתי',d:'סויה + מייפל.',rub:[{n:'פלפל שחור',p:.5,u:'כפית'}],mar:[{n:'סויה',p:3,u:'כפות'},{n:'מייפל',p:2,u:'כפות'},{n:'שמן שומשום',p:1,u:'כפית'},{n:'שום',p:2,u:'שיניים'}],steps:['מרינדה 2-4 שעות. Pellicle.','עשן 93°C. מוכן 63°C. שומשום.'],tips:['דבש במקום מייפל']},
+{s:'דבש-חרדל',d:'זהוב.',rub:[{n:'מלח',p:2,u:'כפיות'}],mar:[{n:'דבש',p:2,u:'כפות'},{n:'חרדל',p:1,u:'כפית'}],steps:['תמליח. Pellicle. גלייז 50°C. מוכן 63°C.'],tips:['גלייז זהוב']},
+{s:'פפריקה + ליים',d:'עשני.',rub:[{n:'מלח',p:2,u:'כפיות'},{n:'פפריקה מעושנת',p:1,u:'כפית'},{n:'גרידת ליים',p:1,u:'כפית'}],mar:null,steps:['תמליח. Pellicle. ראב. עשן 93°C. מוכן 63°C.'],tips:['ליים + פפריקה!']},
+{s:'BBQ עדין',d:'סוכר + BBQ.',rub:[{n:'סוכר חום',p:3,u:'כפות'},{n:'מלח',p:2,u:'כפיות'}],mar:[{n:'רוטב BBQ',p:2,u:'כפות'}],steps:['תמליח. Pellicle. עשן 93°C. גלייז BBQ 50°C. מוכן 63°C.'],tips:['BBQ עדין על דג']},
+]},
+{id:'trout',name:'פורל',icon:'🐠',cat:'fish',sC:93,iC:63,tKg:'סה"כ 1.5-2 שעות',marT:'2-4 שעות',rest:'5 דק׳',wood:'אלדר/דובדבן',prep:'תמליח + pellicle',gas:'LOW. אלדר.',
+R:[
+{s:'לימון ושמיר',d:'עדין.',rub:[{n:'מלח',p:2,u:'כפיות'},{n:'סוכר חום',p:3,u:'כפות'}],mar:[{n:'מים',p:3,u:'כוסות'},{n:'מלח גס',p:4,u:'כפות'},{n:'סוכר חום',p:2,u:'כפות'}],steps:['תמליח 2-4 שעות. מלא לימון+שמיר בבטן.','Pellicle. עשן 93°C. מוכן 63°C.'],tips:['לימון בבטן']},
+{s:'סויה ומייפל',d:'אסייתי.',rub:[{n:'פלפל שחור',p:.5,u:'כפית'}],mar:[{n:'סויה',p:2,u:'כפות'},{n:'מייפל',p:1.5,u:'כפות'},{n:'שום',p:2,u:'שיניים'}],steps:['מרינדה 2-4 שעות. Pellicle. עשן 93°C. מוכן 63°C.'],tips:['שומשום']},
+{s:'דבש-חרדל',d:'מתוק.',rub:[{n:'מלח',p:2,u:'כפיות'}],mar:[{n:'דבש',p:2,u:'כפות'},{n:'חרדל',p:1,u:'כפית'}],steps:['תמליח. Pellicle. גלייז. עשן 93°C. מוכן 63°C.'],tips:['זהוב']},
+{s:'שום ועשבים',d:'פשוט.',rub:[{n:'מלח',p:2,u:'כפיות'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום',p:2,u:'שיניים'},{n:'שמיר',p:1,u:'ענף'}],steps:['מרינדה. Pellicle. עשן 93°C. מוכן 63°C.'],tips:['פשוט = מושלם']},
+{s:'פפריקה + ליים',d:'עשני.',rub:[{n:'מלח',p:2,u:'כפיות'},{n:'פפריקה מעושנת',p:1,u:'כפית'},{n:'גרידת ליים',p:1,u:'כפית'}],mar:null,steps:['תמליח. Pellicle. ראב. עשן 93°C. מוכן 63°C.'],tips:['ליים!']},
+]},
+
+// LAMB
+{id:'lamb_sh',name:'כתף כבש',icon:'🐑',cat:'lamb',sC:110,iC:93,tKg:'3-4 שעות/ק"ג',marT:'12-24 שעות',rest:'45-60 דק׳ בצידנית',wood:'דובדבן/אלון',prep:'חתכים + שום',gas:'LOW-MED. דובדבן. מגש מים.',
+R:[
+{s:'בהרט + זעתר',d:'פיתות + טחינה.',rub:[{n:'מלח',p:2,u:'כפות'},{n:'בהרט',p:1,u:'כפית'},{n:'זעתר',p:1,u:'כפית'},{n:'כמון',p:1,u:'כפית'},{n:'אבקת שום',p:1,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום',p:4,u:'שיניים'}],steps:['חתכים+שום. מרינדה+ראב. 12-24 שעות.','עשן 110°C. רסס רימונים.','עטוף 75°C. מוכן 93°C. פרוט.'],tips:['רימונים = חמיצות']},
+{s:'יווני',d:'לימון + אורגנו.',rub:[{n:'מלח',p:2,u:'כפות'},{n:'אורגנו',p:1.5,u:'כפיות'},{n:'גרידת לימון',p:1,u:'כפית'}],mar:[{n:'שמן זית',p:3,u:'כפות'},{n:'מיץ לימון',p:2,u:'כפות'},{n:'שום',p:4,u:'שיניים'}],steps:['מרינדה+ראב. 12-24 שעות.','עשן 110°C. עטוף 75°C. מוכן 93°C.'],tips:['לימון']},
+{s:'מרוקאי',d:'חריסה + דבש.',rub:[{n:'מלח',p:1.5,u:'כפות'},{n:'כמון',p:1.5,u:'כפיות'},{n:'פפריקה',p:1,u:'כפית'},{n:'קינמון',p:.5,u:'כפית'}],mar:[{n:'חריסה',p:1.5,u:'כפות'},{n:'דבש',p:1,u:'כפית'},{n:'שמן זית',p:2,u:'כפות'}],steps:['מרינדה+ראב. 12-24 שעות.','עשן 110°C. עטוף 75°C. דבש 15 דק׳ אחרונות. מוכן 93°C.'],tips:['קינמון = עומק']},
+{s:'BBQ אמריקאי',d:'פולד לאם.',rub:[{n:'סוכר חום',p:1.5,u:'כפות'},{n:'פפריקה מעושנת',p:1,u:'כפית'},{n:'מלח',p:2,u:'כפות'},{n:'אבקת שום',p:1,u:'כפית'}],mar:[{n:'חרדל',p:2,u:'כפות'}],steps:['חרדל+ראב. 12-24 שעות.','עשן 110°C. עטוף 75°C. מוכן 93°C. פרוט+BBQ.'],tips:['כמו פולד פורק — כשר!']},
+{s:'רוזמרין + שום',d:'ים תיכוני.',rub:[{n:'מלח',p:2,u:'כפות'},{n:'רוזמרין',p:1,u:'כפית'},{n:'אבקת שום',p:1,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום',p:4,u:'שיניים'},{n:'רוזמרין טרי',p:3,u:'ענפים'}],steps:['חתכים+שום+רוזמרין. מרינדה. 12-24 שעות.','עשן 110°C. עטוף 75°C. מוכן 93°C.'],tips:['נצחי']},
+]},
+{id:'lamb_ribs',name:'צלעות כבש',icon:'🍖',cat:'lamb',sC:135,iC:63,tKg:'סה"כ 1.5-2 שעות',marT:'4-8 שעות',rest:'10 דק׳',wood:'דובדבן/תפוח',prep:'15 דק׳',gas:'MED-HIGH. דובדבן.',
+R:[
+{s:'דבש ורוזמרין',d:'מדיום. אלגנטי.',rub:[{n:'מלח',p:1.5,u:'כפות'},{n:'רוזמרין',p:.5,u:'כפית'},{n:'אבקת שום',p:1,u:'כפית'}],mar:[{n:'דבש',p:2,u:'כפות'},{n:'שמן זית',p:2,u:'כפות'},{n:'שום',p:3,u:'שיניים'}],steps:['מרינדה+ראב 4-8 שעות.','עשן 135°C. דבש 10 דק׳ אחרונות. הוצא 63°C.'],tips:['מדיום = המפתח']},
+{s:'ראס אל חנות',d:'מרוקאי.',rub:[{n:'מלח',p:1,u:'כפית'},{n:'ראס אל חנות',p:2,u:'כפיות'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'דבש',p:1,u:'כפית'}],steps:['מרינדה+ראב 4-8 שעות. עשן 135°C. דבש. הוצא 63°C.'],tips:['קוסקוס']},
+{s:'BBQ',d:'גלייז.',rub:[{n:'סוכר חום',p:1.5,u:'כפות'},{n:'פפריקה מעושנת',p:1,u:'כפית'},{n:'מלח',p:1,u:'כפית'}],mar:[{n:'BBQ',p:3,u:'כפות'}],steps:['ראב. עשן 135°C. BBQ. הוצא 63°C.'],tips:['BBQ בסוף']},
+{s:'סויה ודבש',d:'אסייתי.',rub:[{n:'מלח',p:1,u:'כפית'}],mar:[{n:'סויה',p:2,u:'כפות'},{n:'דבש',p:1.5,u:'כפות'},{n:'שום',p:2,u:'שיניים'}],steps:['מרינדה 4-8 שעות. עשן 135°C. הוצא 63°C. שומשום.'],tips:['שומשום']},
+{s:'שום + פפריקה',d:'חריף.',rub:[{n:'מלח',p:1,u:'כפית'},{n:'פפריקה חריפה',p:1.5,u:'כפיות'},{n:'אבקת שום',p:1.5,u:'כפיות'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום',p:3,u:'שיניים'}],steps:['מרינדה+ראב. עשן 135°C. הוצא 63°C.'],tips:['חריפות לפי טעם']},
+]},
+
+// SIDES
+{id:'corn',name:'תירס מעושן',icon:'🌽',cat:'sides',sC:121,iC:0,tKg:'סה"כ 1-1.5 שעות',marT:'ללא',rest:'הגש מיד',wood:'היקורי/דובדבן',prep:'5 דק׳',gas:'MEDIUM.',
+R:[
+{s:'מרגרינה ומלח',d:'קלאסי.',rub:[{n:'מלח',p:1,u:'כפית'},{n:'פלפל שחור',p:.5,u:'כפית'}],mar:[{n:'מרגרינה פרווה',p:2,u:'כפות'}],steps:['מרח מרגרינה. תבל.','עשן 121°C ישירות על הרשת 1-1.5 שעות.','סובב כל 20 דק׳.'],tips:['מרגרינה = לחות']},
+{s:'פפריקה + ליים',d:'מקסיקני.',rub:[{n:'מלח',p:1,u:'כפית'},{n:'פפריקה מעושנת',p:1,u:'כפית'},{n:'צ׳ילי פאודר',p:.5,u:'כפית'}],mar:[{n:'מיץ ליים',p:1,u:'כפית'},{n:'מרגרינה פרווה',p:1,u:'כפית'}],steps:['עשן 121°C. מרח מרגרינה+ליים+תבלינים בסוף.'],tips:['ליים טרי!']},
+{s:'שום + עשבים',d:'ארומטי.',rub:[{n:'מלח',p:1,u:'כפית'},{n:'אבקת שום',p:1,u:'כפית'}],mar:[{n:'שמן זית',p:1,u:'כפית'},{n:'שום כתוש',p:2,u:'שיניים'}],steps:['מרח שמן+שום. עשן 121°C.'],tips:['שום = ניחוח']},
+]},
+{id:'potato',name:'תפו"א מעושנים',icon:'🥔',cat:'sides',sC:121,iC:0,tKg:'סה"כ 2-3 שעות',marT:'ללא',rest:'5 דק׳',wood:'היקורי',prep:'10 דק׳',gas:'MEDIUM.',
+R:[
+{s:'אפוי בעשן',d:'עור פריך.',rub:[{n:'מלח גס',p:1,u:'כפית'},{n:'שמן זית',p:1,u:'כפית'}],mar:null,steps:['דקור במזלג. מרח שמן+מלח.','עשן 121°C 2-3 שעות עד רך.','חתוך. הוסף תוספות (ללא חלבי בארוחת בשר).'],tips:['ניתן לסיים 15 דק׳ ב-200°C לפריכות']},
+{s:'פרוסות עם פפריקה',d:'פרוסות זהובות.',rub:[{n:'פפריקה מעושנת',p:1,u:'כפית'},{n:'מלח',p:1,u:'כפית'},{n:'אבקת שום',p:.5,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'}],steps:['פרוס 1 ס"מ. מרח שמן+ראב.','עשן 121°C 1-1.5 שעות.'],tips:['פרוסות דקות = פריכות']},
+{s:'שום ורוזמרין',d:'ארומטי.',rub:[{n:'מלח',p:1,u:'כפית'},{n:'רוזמרין',p:.5,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום',p:3,u:'שיניים'}],steps:['חתוך לרבעים. מרח שמן+שום+רוזמרין.','עשן 121°C 1.5-2 שעות.'],tips:['רוזמרין!']},
+]},
+{id:'beans',name:'שעועית אפויה',icon:'🫘',cat:'sides',sC:121,iC:0,tKg:'סה"כ 2-3 שעות',marT:'השריית לילה',rest:'הגש חם',wood:'היקורי',prep:'השרייה + הכנת רוטב',gas:'MEDIUM.',
+R:[
+{s:'BBQ עשני',d:'מתוק-עשני.',rub:[],mar:[{n:'רוטב BBQ',p:2,u:'כפות'},{n:'סוכר חום',p:1,u:'כפית'},{n:'חרדל צהוב',p:.5,u:'כפית'},{n:'מיץ תפוחים',p:1,u:'כפית'}],steps:['השרה שעועית לילה. בשל 30 דק׳.','ערבב עם רוטב. למגש אלומיניום.','עשן 121°C 2-3 שעות. ערבב כל שעה.'],tips:['מגש עמוק']},
+{s:'מייפל-חרדל',d:'מתוק-חד.',rub:[],mar:[{n:'מייפל',p:2,u:'כפות'},{n:'חרדל',p:1,u:'כפית'},{n:'סויה',p:.5,u:'כפית'}],steps:['שעועית מבושלת + רוטב. למגש. עשן 121°C 2 שעות.'],tips:['מייפל = עומק']},
+]},
+
+// APPETIZERS
+{id:'eggplant',name:'חצילים מעושנים',icon:'🍆',cat:'apps',sC:135,iC:0,tKg:'סה"כ 45-60 דק׳',marT:'ללא',rest:'הגש חם',wood:'אלון',prep:'5 דק׳',gas:'MED-HIGH. אלון.',
+R:[
+{s:'בבא גנוש',d:'חצילים שלמים.',rub:[],mar:null,steps:['דקור חצילים שלמים.','עשן 135°C 45-60 דק׳ עד רכים.','גרוף פנים. ערבב: טחינה+לימון+שום+מלח.'],tips:['עשן = טעם עמוק']},
+{s:'פרוסות + שמן זית',d:'פשוט ומרשים.',rub:[{n:'מלח',p:1,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'},{n:'שום',p:2,u:'שיניים'}],steps:['פרוס 1 ס"מ. מרח שמן+שום+מלח.','עשן 135°C 30-40 דק׳.','טחינה + רימונים.'],tips:['רימונים להגשה']},
+]},
+{id:'peppers',name:'פפריקה מעושנת',icon:'🌶️',cat:'apps',sC:135,iC:0,tKg:'סה"כ 30-45 דק׳',marT:'ללא',rest:'הגש מיד',wood:'דובדבן',prep:'5 דק׳',gas:'MED-HIGH. דובדבן.',
+R:[
+{s:'ממולאים',d:'אורז / בשר טחון.',rub:[{n:'מלח',p:.5,u:'כפית'}],mar:[{n:'שמן זית',p:1,u:'כפית'}],steps:['מלא פפריקות בתערובת אורז/בשר.','עשן 135°C 30-45 דק׳.'],tips:['אורז = פרווה']},
+{s:'שלמים צלויים',d:'עור שחור.',rub:[{n:'מלח',p:.5,u:'כפית'}],mar:[{n:'שמן זית',p:2,u:'כפות'}],steps:['דקור. מרח שמן. עשן 135°C 30-40 דק׳.','קלף עור. מרח טחינה.'],tips:['עור שחור = קל לקילוף']},
+]},
+];
+
+// ══════════════════════════════════════════
+// RENDER ENGINE
+// ══════════════════════════════════════════
+let openId=null,wts={},curCatFilter='all',curPage='home';
+
+function goPage(p){
+  curPage=p;
+  document.querySelectorAll('.page').forEach(el=>el.classList.toggle('show',el.id==='pg-'+p));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(p==='home') renderHome();
+  if(p==='tips') renderTips();
+  if(p==='calc') renderCalcSelect();
+  if(p==='recipes') renderRecipes();
+}
+
+function renderHome(){
+  // Smoking animation
+  const steps=[
+    {icon:'🧂',title:'תיבול',desc:'מרח ראב על הבשר. למקרר 4-24 שעות.'},
+    {icon:'🔥',title:'חימום',desc:'חמם מעשנת גז 30-45 דק׳. מגש נסורת + מים.'},
+    {icon:'💨',title:'עישון',desc:'הכנס בשר. Low & Slow. אל תפתח מכסה.'},
+    {icon:'🌡️',title:'בדיקה',desc:'בדוק טמפ׳ פנימית. עטוף אם צריך.'},
+    {icon:'😴',title:'מנוחה',desc:'הוצא והנח לנוח. הנוזלים מתחלקים מחדש.'},
+  ];
+  document.getElementById('smokeAnim').innerHTML=steps.map((s,i)=>
+    `<div class="smoke-step"><span class="ss-num">${i+1}</span><span class="ss-icon">${s.icon}</span><h5>${s.title}</h5><p>${s.desc}</p></div>${i<steps.length-1?'<span class="arrow-sep">◀</span>':''}`
+  ).join('');
+
+  document.getElementById('catGrid').innerHTML=CATS.map(c=>
+    `<div class="cat-card" onclick="goPage('recipes');setCatFilter('${c.id}')">
+      <span class="cc-icon">${c.icon}</span>
+      <div class="cc-info"><h3>${c.name}</h3><span>${c.desc}</span></div>
+      <span class="cc-arrow">◀</span>
+    </div>`
+  ).join('');
+}
+
+function renderTips(){
+  document.getElementById('tipsGrid').innerHTML=TIPS.map(t=>
+    `<div class="tip-card"><span class="tip-icon">${t.icon}</span><h4>${t.title}</h4><p>${t.text}</p></div>`
+  ).join('');
+}
+
+function renderCalcSelect(){
+  const sel=document.getElementById('calcType');
+  sel.innerHTML=M.filter(m=>m.iC>0).map(m=>`<option value="${m.id}">${m.icon} ${m.name}</option>`).join('');
+}
+
+function doCalc(){
+  const id=document.getElementById('calcType').value;
+  const w=parseFloat(document.getElementById('calcWt').value)||3;
+  const m=M.find(x=>x.id===id);if(!m)return;
+  const out=document.getElementById('calcOut');
+  out.innerHTML=`
+    <div class="calc-results">
+      <div class="cr"><div class="cl">טמפ׳ מעשנה</div><div class="cv">${m.sC}°C</div><div class="cs">${Math.round(m.sC*9/5+32)}°F</div></div>
+      <div class="cr"><div class="cl">טמפ׳ הוצאה</div><div class="cv">${m.iC}°C</div><div class="cs">${Math.round(m.iC*9/5+32)}°F</div></div>
+      <div class="cr"><div class="cl">זמן/ק"ג</div><div class="cv" style="font-size:.85rem">${m.tKg}</div></div>
+      <div class="cr"><div class="cl">מרינדה</div><div class="cv" style="font-size:.82rem">${m.marT}</div></div>
+      <div class="cr"><div class="cl">מנוחה</div><div class="cv" style="font-size:.82rem">${m.rest}</div></div>
+      <div class="cr"><div class="cl">נסורת</div><div class="cv" style="font-size:.82rem">${m.wood}</div></div>
+      <div class="cr"><div class="cl">הכנה</div><div class="cv" style="font-size:.8rem">${m.prep}</div></div>
+      <div class="cr"><div class="cl">משקל</div><div class="cv">${w.toFixed(1)} ק"ג</div></div>
+    </div>
+    <div class="gas-n" style="margin-top:12px">🔵 <strong>מעשנת גז:</strong> ${m.gas}</div>
+    <div style="margin-top:14px"><div class="sec-t">🧂 ראב — ${m.R[0].s} (${w.toFixed(1)} ק"ג)</div>
+    <ul class="il">${m.R[0].rub.map(i=>`<li><span>${i.n}</span><span class="a">${fmt(i.p*w,i.u)}</span></li>`).join('')}</ul>
+    ${m.R[0].mar?`<div class="sec-t">💧 מרינדה</div><ul class="il">${m.R[0].mar.map(i=>`<li><span>${i.n}</span><span class="a">${fmt(i.p*w,i.u)}</span></li>`).join('')}</ul>`:''}</div>`;
+}
+
+function setCatFilter(f){
+  const catMap={beef:'בקר',chicken:'עוף',turkey:'הודו',fish:'דגים',lamb:'כבש',sides:'תוספות',apps:'מנות פתיחה'};
+  curCatFilter=f==='all'?'all':f;
+  renderRecipes();
+}
+
+function renderRecipes(){
+  const app=document.getElementById('recipesApp');
+  const q=document.getElementById('srch')?.value?.trim().toLowerCase()||'';
+
+  // Filters
+  const catMap={beef:'בקר',chicken:'עוף',turkey:'הודו',fish:'דגים',lamb:'כבש',sides:'תוספות',apps:'מנות פתיחה'};
+  const allCats=[{id:'all',name:'הכל',icon:'📋'},...CATS];
+  document.getElementById('catFilters').innerHTML=allCats.map(c=>
+    `<button class="nav-btn${(curCatFilter===c.id||(curCatFilter==='all'&&c.id==='all'))?' on':''}" onclick="setCatFilter('${c.id}')">${c.icon} ${c.name}</button>`
+  ).join('');
+
+  const groups=new Map();
+  for(const m of M){
+    if(curCatFilter!=='all'&&m.cat!==curCatFilter) continue;
+    if(q&&!m.name.includes(q)&&!m.R.some(r=>r.s.includes(q))) continue;
+    const cn=catMap[m.cat]||m.cat;
+    if(!groups.has(cn)) groups.set(cn,[]);
+    groups.get(cn).push(m);
+  }
+
+  let html='';
+  for(const [cat,items] of groups){
+    html+=`<div class="sec-hdr"><h2>${items[0]?.icon||''} ${cat}</h2><div class="ln"></div></div>`;
+    html+=`<div class="meat-grid">${items.map(m=>`<div class="mc${openId===m.id?' on':''}" onclick="toggle('${m.id}')"><span class="mi">${m.icon}</span><div class="mn"><h3>${m.name}</h3><span>${m.sC}°C · ${m.tKg} · ${m.R.length} מתכונים</span></div><span class="ma">◀</span></div>`).join('')}</div>`;
+    for(const m of items) if(openId===m.id) html+=buildPanel(m);
+  }
+  if(!html) html='<p style="text-align:center;color:var(--subtle);padding:40px">לא נמצאו תוצאות</p>';
+  app.innerHTML=html;
+}
+
+function toggle(id){
+  openId=openId===id?null:id;
+  if(id&&!wts[id]){const m=M.find(x=>x.id===id);wts[id]=['salmon','trout'].includes(id)?1:['wings','thighs','corn','eggplant','peppers'].includes(id)?1.5:['beans','potato'].includes(id)?0.5:3;}
+  renderRecipes();
+  if(openId) setTimeout(()=>{const el=document.querySelector('.panel');if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'});},50);
+}
+
+function buildPanel(m){
+  const w=wts[m.id],si=m._si||0,r=m.R[si];
+  return`<div class="panel">
+  <div class="ph"><span class="phi">${m.icon}</span><div><h2>${m.name}</h2><div class="phs">${m.R.length} סגנונות · מעשנת גז</div></div></div>
+  <div class="pb">
+    <div class="qi-g">
+      <div class="qi"><div class="ql">טמפ׳ מעשנה</div><div class="qv">${m.sC}°C</div></div>
+      ${m.iC?`<div class="qi"><div class="ql">טמפ׳ הוצאה</div><div class="qv">${m.iC}°C</div></div>`:''}
+      <div class="qi"><div class="ql">זמן</div><div class="qv" style="font-size:.82rem">${m.tKg}</div></div>
+      <div class="qi"><div class="ql">מרינדה</div><div class="qv" style="font-size:.78rem">${m.marT}</div></div>
+      <div class="qi"><div class="ql">הכנה</div><div class="qv" style="font-size:.76rem">${m.prep}</div></div>
+      <div class="qi"><div class="ql">נסורת</div><div class="qv" style="font-size:.78rem">${m.wood}</div></div>
+    </div>
+    <div class="gas-n">🔵 <strong>מעשנת גז:</strong> ${m.gas}</div>
+    <div class="wt-bar"><label>⚖️ משקל:</label><input type="number" value="${w}" min="0.1" step="0.1" onchange="chgW('${m.id}',this.value)"><span class="wu">ק"ג</span></div>
+    <div class="stabs">${m.R.map((s,i)=>`<button class="st${i===si?' on':''}" onclick="chgS('${m.id}',${i})">${s.s}</button>`).join('')}</div>
+    <div class="rc on">
+      <div style="font-size:1rem;font-weight:800;color:var(--gold);margin-bottom:3px">${r.s}</div>
+      <div style="font-size:.82rem;color:var(--muted);margin-bottom:14px">${r.d}</div>
+      ${r.rub.length?`<div class="sec-t">🧂 ראב — ${w.toFixed(1)} ק"ג</div><ul class="il">${r.rub.map(i=>`<li><span>${i.n}</span><span class="a">${fmt(i.p*w,i.u)}</span></li>`).join('')}</ul>`:''}
+      ${r.mar?`<div class="sec-t">💧 מרינדה / רוטב</div><ul class="il">${r.mar.map(i=>`<li><span>${i.n}</span><span class="a">${fmt(i.p*w,i.u)}</span></li>`).join('')}</ul>`:''}
+      <div class="sec-t">📌 שלבים</div><ol class="sl">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+      ${m.rest?`<div class="rest"><h4>😴 מנוחה</h4><p>${m.rest}</p></div>`:''}
+      ${r.tips?`<div class="sec-t">💡 טיפים</div><ul class="tps">${r.tips.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
+      <div class="share">
+        <button onclick="copyR('${m.id}',${si})">📋 העתק</button>
+        <button onclick="shareWA('${m.id}',${si})">💬 וואטסאפ</button>
+        <button onclick="window.print()">🖨️ הדפס</button>
+      </div>
+    </div>
+  </div></div>`;
+}
+
+function chgW(id,v){wts[id]=parseFloat(v)||1;renderRecipes();}
+function chgS(id,i){M.find(m=>m.id===id)._si=i;renderRecipes();}
+function doSearch(){if(curPage!=='recipes') goPage('recipes'); else renderRecipes();}
+function fmt(a,u){return a<0.15?'קמצוץ':a.toFixed(1)+' '+u;}
+
+function getRecipeText(mId,si){
+  const m=M.find(x=>x.id===mId),r=m.R[si],w=wts[m.id]||3;
+  let t=`🔥 סמוק מאסטר — ${m.name}: ${r.s}\n`;
+  t+=`מעשנה: ${m.sC}°C | ${m.iC?'הוצאה: '+m.iC+'°C | ':''}${m.tKg}\n`;
+  t+=`מרינדה: ${m.marT} | מנוחה: ${m.rest}\n\n`;
+  if(r.rub.length){t+=`🧂 ראב (${w.toFixed(1)} ק"ג):\n`;r.rub.forEach(i=>t+=`• ${i.n}: ${fmt(i.p*w,i.u)}\n`);}
+  if(r.mar){t+=`\n💧 מרינדה:\n`;r.mar.forEach(i=>t+=`• ${i.n}: ${fmt(i.p*w,i.u)}\n`);}
+  t+=`\n📌 שלבים:\n`;r.steps.forEach((s,i)=>t+=`${i+1}. ${s}\n`);
+  if(r.tips){t+=`\n💡 טיפים:\n`;r.tips.forEach(tip=>t+=`• ${tip}\n`);}
+  t+=`\n🔵 גז: ${m.gas}`;return t;
+}
+
+function copyR(mId,si){
+  navigator.clipboard.writeText(getRecipeText(mId,si)).then(()=>showToast('✅ הועתק!')).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=getRecipeText(mId,si);document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('✅ הועתק!');
+  });
+}
+
+function shareWA(mId,si){window.open('https://wa.me/?text='+encodeURIComponent(getRecipeText(mId,si)),'_blank');}
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+// THEME — 3 modes: dark, light, warm
+const themes=['dark','light','warm'];
+const themeIcons={dark:'☀️',light:'🌤️',warm:'🌙'};
+function cycleTheme(){
+  const cur=localStorage.getItem('sm-theme')||'dark';
+  const next=themes[(themes.indexOf(cur)+1)%themes.length];
+  document.body.classList.remove('light','warm');
+  if(next!=='dark') document.body.classList.add(next);
+  localStorage.setItem('sm-theme',next);
+  document.querySelector('.theme-toggle').textContent=themeIcons[next];
+}
+(function initTheme(){
+  const saved=localStorage.getItem('sm-theme')||'dark';
+  if(saved!=='dark') document.body.classList.add(saved);
+  document.querySelector('.theme-toggle').textContent=themeIcons[saved];
+})();
+
+// INIT
+renderHome();renderCalcSelect();
+</script>
+</body>
+</html>
